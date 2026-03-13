@@ -1,0 +1,325 @@
+{
+  "info": {
+    "_postman_id": "11877c8b-85b9-424b-88dd-fe6f4df4cbd6",
+    "name": "Auth System",
+    "description": "## Auth System\n\nThis collection provides a complete authentication flow for a REST API running at `http://127.0.0.1:8000`. It allows you to register new users, log in to obtain an access token, and log out of the system.\n\n### Endpoints\n\n| Method | Endpoint | Description |\n|--------|----------|-------------|\n| `POST` | `/api/register` | Register a new user account |\n| `POST` | `/api/login` | Authenticate and receive a Bearer token |\n| `GET` | `/api/logout` | Log out and invalidate the current session |\n\n### Authentication\n\nAll requests that require authentication use **Bearer token** auth. After a successful login, the token is automatically extracted from the response and stored in the `{{token}}` collection variable — no manual setup needed.\n\n> **Note:** Run the **login** request first to populate the `{{token}}` variable before making authenticated requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "24228987",
+    "_collection_link": "https://go.postman.co/collection/24228987-11877c8b-85b9-424b-88dd-fe6f4df4cbd6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Profile",
+          "item": [
+            {
+              "name": "get profile",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:8000/api/me",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "me"
+                  ]
+                },
+                "description": "## Get Profile\n\nRetrieves the authenticated user's profile information.\n\nThis endpoint returns the details of the currently logged-in user based on the Bearer token provided in the `Authorization` header. The token is inherited from the collection-level auth (`{{token}}`).\n\n---\n\n### Request\n\n| Property | Value |\n|----------|-------|\n| **Method** | `GET` |\n| **URL** | `http://127.0.0.1:8000/api/me` |\n| **Auth** | Bearer Token (`{{token}}`) |\n\n> **Note:** No request body or query parameters are required.\n\n---\n\n### Authentication\n\nThis request uses a **Bearer Token** for authentication, inherited from the collection. Make sure the `token` collection variable is set (e.g., by running the `login` request first).\n\n```\nAuthorization: Bearer {{token}}\n```\n\n---\n\n### Response\n\n**Status:** `200 OK`\n\n```json\n{\n  \"success\": true,\n  \"message\": \"welcom back\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"emar oghlan\",\n    \"email\": \"oghlan00081w@gmail.com\",\n    \"email_verified_at\": null,\n    \"created_at\": \"2026-03-13T09:52:26.000000Z\",\n    \"updated_at\": \"2026-03-13T09:52:26.000000Z\"\n  }\n}\n```\n\n| Field | Type | Description |\n|-------|------|-------------|\n| `success` | `boolean` | Indicates whether the request was successful |\n| `message` | `string` | A human-readable status message |\n| `data.id` | `integer` | The unique ID of the user |\n| `data.name` | `string` | The full name of the user |\n| `data.email` | `string` | The email address of the user |\n| `data.email_verified_at` | `string \\| null` | Timestamp of email verification, or `null` if not verified |\n| `data.created_at` | `string` | ISO 8601 timestamp of account creation |\n| `data.updated_at` | `string` | ISO 8601 timestamp of last profile update |"
+              },
+              "response": []
+            },
+            {
+              "name": "update profile",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "mohamed abderahim el wahabi",
+                      "type": "text",
+                      "uuid": "a2f076fa-a0b1-4d28-ba83-543d71926e01"
+                    },
+                    {
+                      "key": "email",
+                      "value": "abderahim_wahabi@gmail.com",
+                      "type": "text",
+                      "uuid": "9622740d-82ea-4970-a560-c9e3f5860913"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:8000/api/me",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "me"
+                  ]
+                },
+                "description": "## Update Profile\n\nUpdates the authenticated user's profile information.\n\n**Method & URL**\n```\nPUT http://127.0.0.1:8000/api/me\n```\n\n---\n\n### Authentication\n\nRequires a valid Bearer token passed via the `{{token}}` variable:\n\n```\nAuthorization: Bearer {{token}}\n```\n\n---\n\n### Request Body\n\n**Content-Type:** `multipart/form-data`\n\n| Field   | Type   | Description                  |\n|---------|--------|------------------------------|\n| `name`  | string | The user's full name         |\n| `email` | string | The user's email address     |\n\n---\n\n### Expected Behavior\n\nSubmitting a valid request will update the currently authenticated user's profile data. The token must belong to an active session — any changes apply to the user associated with the provided Bearer token."
+              },
+              "response": []
+            },
+            {
+              "name": "delete profile",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:8000/api/me",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "me"
+                  ]
+                },
+                "description": "## Delete Profile\n\nPermanently deletes the authenticated user's account from the system.\n\n**Method & URL**\n```\nDELETE http://127.0.0.1:8000/api/me\n```\n\n---\n\n### Authentication\n\nRequires a valid Bearer token passed via the `Authorization` header. The collection is pre-configured to use the `{{token}}` variable automatically.\n\n| Header | Value |\n|---|---|\n| `Authorization` | `Bearer {{token}}` |\n\n---\n\n### Request Body\n\nNo request body is required for this endpoint.\n\n---\n\n### Response\n\n**Success (200 OK)**\n\n```json\n{\n  \"success\": true,\n  \"message\": \"account has been deleted\"\n}\n```\n\n| Field | Type | Description |\n|---|---|---|\n| `success` | `boolean` | `true` if the account was deleted successfully. |\n| `message` | `string` | A human-readable confirmation message. |\n\n---\n\n### Notes\n\n- This action is **irreversible**. Once the account is deleted, all associated data is permanently removed.\n- After a successful deletion, the `{{token}}` stored in the collection variable will no longer be valid."
+              },
+              "response": []
+            },
+            {
+              "name": "change password",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://127.0.0.1:8000/api/me/password",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "me",
+                    "password"
+                  ]
+                },
+                "description": "## Change Password\n\n### Endpoint\n\n```\nPUT /api/me/password\n\n ```\n\n### Description\n\nAllows an authenticated user to change their account password.\n\nThis route is **protected** and requires a valid authentication token.\n\n---\n\n## Authentication\n\nInclude the token in the request header:\n\n```\nAuthorization: Bearer {token}\n\n ```\n\n---\n\n## Request Body\n\nExample JSON request:\n\n``` json\n{\n  \"current_password\": \"oldpassword123\",\n  \"password\": \"newpassword123\",\n  \"password_confirmation\": \"newpassword123\"\n}\n\n ```\n\n### Fields\n\n| Field | Type | Required | Description |\n| --- | --- | --- | --- |\n| current_password | string | Yes | The user's current password |\n| password | string | Yes | The new password |\n| password_confirmation | string | Yes | Confirmation of the new password |\n\n### Validation Rules\n\n- `current_password` must match the user's existing password.\n    \n- `password` must be **at least 8 characters**.\n    \n- `password_confirmation` must match `password`.\n    \n- The new password **cannot be the same as the old password**.\n    \n\n---\n\n## Success Response\n\n**Status Code**\n\n```\n200 OK\n\n ```\n\n**Response**\n\n``` json\n{\n  \"success\": true,\n  \"message\": \"Password Has Been Changed!\"\n}\n\n ```\n\n---\n\n## Error Responses\n\n### Current Password Incorrect\n\n**Status Code**\n\n```\n422 Unprocessable Entity\n\n ```\n\n**Response**\n\n``` json\n{\n  \"success\": false,\n  \"message\": \"current password is incorrect!\"\n}\n\n ```\n\n---\n\n### New Password Same as Old Password\n\n**Status Code**\n\n```\n422 Unprocessable Entity\n\n ```\n\n**Response**\n\n``` json\n{\n  \"success\": false,\n  \"message\": \"new and old password are same!\"\n}\n\n ```\n\n---\n\n### Unauthorized\n\nReturned when the token is missing or invalid.\n\n**Status Code**\n\n```\n401 Unauthorized\n\n ```\n\n**Response**\n\n``` json\n{\n  \"message\": \"Unauthorized\"\n}\n\n ```\n\n---\n\n## Example Request\n\n### URL\n\n```\nPUT http://127.0.0.1:8000/api/me/password\n\n ```\n\n### Headers\n\n```\nAuthorization: Bearer YOUR_TOKEN\nContent-Type: application/json\n\n ```\n\n### Body\n\n``` json\n{\n  \"current_password\": \"12345678\",\n  \"password\": \"newpassword123\",\n  \"password_confirmation\": \"newpassword123\"\n}\n\n ```\n\n---\n\n## Route Definition\n\n``` php\nRoute::middleware('auth:sanctum')->put('me/password', [ProfileController::class, 'changePassword']);\n\n ```"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "mohamed abdrahim wahabi",
+                  "type": "text",
+                  "uuid": "1cf808d2-f091-4de6-ad07-1a8ea46cffd7"
+                },
+                {
+                  "key": "email",
+                  "value": "abdrahim00081w@gmail.com",
+                  "type": "text",
+                  "uuid": "623eb41a-d64b-4ea9-b9a0-d50a9aafe04c"
+                },
+                {
+                  "key": "password",
+                  "value": "13248@8yaLah",
+                  "type": "text",
+                  "uuid": "639f2f12-524a-4078-9a55-8fc04b04ad38"
+                },
+                {
+                  "key": "password_confirmation",
+                  "value": "13248@8yaLah",
+                  "type": "text",
+                  "uuid": "e6bcad74-dca9-4b50-86c2-d073c6cfbcc5"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/register",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "description": "## Register\n\nRegisters a new user account in the system. On success, the API returns an authentication token that can be used for subsequent authenticated requests.\n\n**Method:** `POST`  \n**URL:** `http://127.0.0.1:8000/api/register`\n\n---\n\n### Headers\n\n| Key | Value |\n|-----|-------|\n| `Accept` | `application/json` |\n\n---\n\n### Request Body\n\nSent as **multipart/form-data**.\n\n| Field | Type | Required | Description |\n|-------|------|----------|-------------|\n| `name` | `string` | ✅ Yes | The full name of the user (e.g. `emar oghlan`) |\n| `email` | `string` | ✅ Yes | A valid, unique email address for the user (e.g. `oghlan00081w@gmail.com`) |\n| `password` | `string` | ✅ Yes | The user's chosen password (e.g. `13248@8yaLah`) |\n| `password_confirmation` | `string` | ✅ Yes | Must exactly match the `password` field |\n\n---\n\n### Expected Behavior\n\n- **Success (`200 OK` or `201 Created`):** Returns a JSON response containing the newly created user's details and an authentication token. The token should be stored (e.g. in the `{{token}}` collection variable) for use in protected requests.\n- **Validation Error (`422 Unprocessable Entity`):** Returned when required fields are missing, the email is already taken, or `password` and `password_confirmation` do not match. The response body will include a `errors` object describing each validation failure.\n- **Server Error (`500`):** Indicates an unexpected server-side issue."
+          },
+          "response": []
+        },
+        {
+          "name": "login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if(pm.response.code === 200){",
+                  "    let response = pm.response.json();",
+                  "    if(response.success === true){",
+                  "        let token = response.data.token;",
+                  "        pm.collectionVariables.set(\"token\", token);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "abdrahim00081w@gmail.com",
+                  "type": "text",
+                  "uuid": "90d28b61-2ace-4fb0-8782-72035edc11d9"
+                },
+                {
+                  "key": "password",
+                  "value": "13248@8yaLah",
+                  "type": "text",
+                  "uuid": "2bd068e9-d885-4389-a566-7ceced46a42d"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/login",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "description": "## Login\n\nAuthenticates an existing user and returns a Bearer token to be used for subsequent authenticated requests. The token is automatically stored in the `{{token}}` collection variable via the post-response script.\n\n**Method:** `POST`  \n**URL:** `http://127.0.0.1:8000/api/login`\n\n---\n\n## Request\n\n### Headers\n\n| Key | Value |\n|-----|-------|\n| Accept | `application/json` |\n\n### Body (multipart/form-data)\n\n| Field | Type | Required | Description |\n|-------|------|----------|-------------|\n| `email` | string | ✅ | The registered user's email address |\n| `password` | string | ✅ | The user's password |\n\n---\n\n## Response\n\n### Success — `200 OK`\n\nReturned when credentials are valid. The response includes a Bearer token.\n\n```json\n{\n  \"success\": true,\n  \"data\": {\n    \"token\": \"<bearer_token>\"\n  }\n}\n```\n\n> The post-response script automatically extracts the token and stores it in the `{{token}}` collection variable, which is used as the Bearer token for all authenticated requests in this collection.\n\n### Error — `401 Unauthorized`\n\nReturned when the credentials are invalid.\n\n```json\n{\n  \"success\": false,\n  \"message\": \"Invalid credentials\"\n}\n```\n\n### Error — `422 Unprocessable Entity`\n\nReturned when required fields are missing or fail validation.\n\n```json\n{\n  \"success\": false,\n  \"message\": \"Validation error\",\n  \"errors\": {\n    \"email\": [\"The email field is required.\"],\n    \"password\": [\"The password field is required.\"]\n  }\n}\n```\n\n---\n\n## Notes\n\n- After a successful login, the `{{token}}` collection variable is populated and used automatically by all requests in the **Auth System** collection that require Bearer authentication.\n- Use the [register](#) endpoint first if you don't have an account yet."
+          },
+          "response": []
+        },
+        {
+          "name": "logout",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/logout",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "## Auth\n\nThis folder contains all authentication-related endpoints for the API. It handles the full user authentication lifecycle — from account creation to session termination.\n\n| Method | Endpoint | Description |\n|--------|----------|-------------|\n| `POST` | `/api/register` | Register a new user account |\n| `POST` | `/api/login` | Authenticate a user and receive a bearer token |\n| `GET` | `/api/logout` | Log out the currently authenticated user |\n\n> **Note:** On a successful login (HTTP `200`), the bearer token returned in the response is automatically stored in the `{{token}}` collection variable, which is used to authorize subsequent requests across the collection."
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}

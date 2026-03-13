@@ -3,6 +3,7 @@
 use App\Http\Controllers\API\Auth\LoginController;
 use App\Http\Controllers\API\Auth\LogoutController;
 use App\Http\Controllers\API\Auth\RegisterController;
+use App\Http\Controllers\API\Auth\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -22,5 +23,9 @@ Route::middleware('guest')->group(function(){
 
 Route::middleware(['auth:sanctum'])->group(function(){
     Route::get('logout',LogoutController::class)->name('logout');
+    Route::get('me',[ProfileController::class,'index']);
+    Route::put('me',[ProfileController::class,'update']);
+    Route::put('me/password',[ProfileController::class,'changePassword']);
+    Route::delete('me',[ProfileController::class,'delete']);
     
 });
