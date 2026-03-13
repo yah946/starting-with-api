@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers\API\Auth;
 
-use App\Http\Controllers\API\BaseApiModal;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\API\BaseApiController;
 use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Support\Facades\Auth;
 
-class LoginController extends BaseApiModal
+class LoginController extends BaseApiController
 {
     public function __invoke(LoginRequest $request) {
 

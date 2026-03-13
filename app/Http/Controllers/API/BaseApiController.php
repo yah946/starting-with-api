@@ -4,9 +4,8 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Auth;
 
-class BaseApiModal extends Controller
+class BaseApiController extends Controller
 {
     public function sendResponse($result = null,$message = 'success',$code = 200):JsonResponse{
         

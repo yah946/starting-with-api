@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers\API\Auth;
 
-use App\Http\Controllers\API\BaseApiModal;
+use App\Http\Controllers\API\BaseApiController;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
-class RegisterController extends BaseApiModal
+class RegisterController extends BaseApiController
 {
     public function __invoke(RegisterRequest $request) {
         $user=User::create([

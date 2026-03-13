@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers\API\Auth;
 
-use App\Http\Controllers\API\BaseApiModal;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\API\BaseApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class LogoutController extends BaseApiModal
+class LogoutController extends BaseApiController
 {
     public function __invoke(Request $request){
         Auth::user()->currentAccessToken()->delete();
