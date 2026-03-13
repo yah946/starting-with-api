@@ -1,0 +1,97 @@
+[PerformanceTestV2] [DuckDBService] Using centralized DB path: /home/mjseh748/.config/Postman/duckdb/results.db
+[PerformanceTestV2] [DuckDBService] Created new singleton instance with global guard
+The disableGPU setting is set to undefined
+Not disabling GPU
+Main: Starting cleanup of stale files
+Main: Error deleting lock file - /home/mjseh748/.config/Postman/storage/requester.json.lock [Error: ENOENT: no such file or directory, lstat '/home/mjseh748/.config/Postman/storage/requester.json.lock'] {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'lstat',
+  path: '/home/mjseh748/.config/Postman/storage/requester.json.lock'
+}
+Main: Error deleting lock file - /home/mjseh748/.config/Postman/storage/settings.json.lock [Error: ENOENT: no such file or directory, lstat '/home/mjseh748/.config/Postman/storage/settings.json.lock'] {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'lstat',
+  path: '/home/mjseh748/.config/Postman/storage/settings.json.lock'
+}
+Main: Error deleting lock file - /home/mjseh748/.config/Postman/storage/userPartitionData.json.lock [Error: ENOENT: no such file or directory, lstat '/home/mjseh748/.config/Postman/storage/userPartitionData.json.lock'] {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'lstat',
+  path: '/home/mjseh748/.config/Postman/storage/userPartitionData.json.lock'
+}
+Main: Error deleting lock file - /home/mjseh748/.config/Postman/storage/newAccountRegionSettings.json.lock [Error: ENOENT: no such file or directory, lstat '/home/mjseh748/.config/Postman/storage/newAccountRegionSettings.json.lock'] {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'lstat',
+  path: '/home/mjseh748/.config/Postman/storage/newAccountRegionSettings.json.lock'
+}
+Main: Cleanup of stale files completed
+Main~createDefaultWorkingDir - Default working dir creation already attempted
+1773395022139 main info "Booting Postman 12.1.3, linux-6.18.3+kali+1-amd64 on x64"
+1773395022140 main info "EventBus~initialize - Success"
+1773395022143 main info "Proxy configuration has not been setup"
+1773395022143 main info "CloudProxyManager~init - Success"
+1773395022147 main info "performShellDataMigration: Migration has already been done. Bailing out"
+1773395022156 main info "UpdateHandler~init - Success"
+1773395022159 main info "LeaderSelection: Initialized successfully"
+1773395022163 main info "main~onAppReady - Mock server IPC setup successful"
+1773395022264 main info "GPU detected VID 32902 DID 39497 ACTIVE true"
+1773395022486 main info "main.js: Agent started"
+1773395022487 main error "[payments] failed to enable sandbox mode",{"name":"Error","message":"app.enableSandbox() can only be called before app is ready","stack":"Error: app.enableSandbox() can only be called before app is ready\n    at initPaymentView (/opt/Postman/app/resources/app/main.js:942:121211)\n    at /opt/Postman/app/resources/app/main.js:21:31779"}
+1773395022487 main info "main.js: Payment view IPC handlers initialized"
+1773395022488 main info "shellController~init: Success"
+1773395022488 main info "shellMeta~init: Success"
+1773395022488 main info "partitionMigrationService: State of V7 partition:"
+1773395022488 main info "partitionMigrationService: V7 partitions",[]
+1773395022488 main info "partitionMigrationService~rectifyNamespaceOfScratchPadPartition: There is no partition with scratchpad namespace"
+1773395022488 main info "partitionMigrationService~rectifyNamespaceOfScratchPadPartition: There is no transit partition which could have been used for scratchpad"
+1773395022489 main info "partitionMigrationService~init: Success"
+1773395022489 main info "partitionMigrationService~runV8PartitionsIntegrity: Two way migration~ removing the following partitions from v8",[]
+1773395022490 main info "userPartitionService~getRecentV8UserPartition: recent v8 user context partition ","29f1fe72-cf03-4263-ae2b-7b2927e9dd9d"
+1773395022490 main info "userPartitionService~_rectifyTheActivePartitionOfApplication: Setting the active partition to ","29f1fe72-cf03-4263-ae2b-7b2927e9dd9d"
+1773395022499 main info "newAccountRegionPreferenceService~getPreferenceWithFallback - Preference not found in storage."
+1773395022499 main info "newAccountRegionPreferenceService~getToggleMenuTemplate - Using preference:","useUSRegion"
+1773395022534 main info "userPartitionService~init: Success"
+1773395022568 main info "LinuxAutoUpdater~Cleanup - Initial cleanup successful"
+1773395022571 main info "WindowManager~newRequesterWindow: called",{"source":"openFirstRequesterWindow","isFirstRequester":true,"hasAuthResponse":false,"hasWindowId":true,"isFirstRequesterBooted":false,"isRelaunchingRequesterWindows":false,"openWindowCount":0}
+1773395022571 main info "userPartitionService: State of v8 partition system:"
+1773395022571 main info "shell~init~getPartitionToLoad: loading active partition"
+1773395022572 main info "userPartitionService: List of partitions:",[{"partitionId":"29f1fe72-cf03-4263-ae2b-7b2927e9dd9d","namespace":"users","userId":"24228987","teamId":"4244788","lastUpdated":"2026-03-09T10:52:42.420Z"},{"partitionId":"884f715c-d57c-49d1-ab72-8ed669dfc27f","namespace":"scratchPad","userId":0,"teamId":0,"isDirty":false}]
+1773395022572 main info "userPartitionService: users global meta:",{}
+1773395022572 main info "Main:windowManager~newRequesterWindow: Fetch and update runtime config: us"
+1773395022658 main info "getDesktopReleaseVersionAsQueryParams: webVersion: "
+[13212:0313/094344.003876:ERROR:gl_surface_presentation_helper.cc(260)] GetVSyncParametersIfAvailable() failed for 1 times!
+[13212:0313/094344.005047:ERROR:gl_surface_presentation_helper.cc(260)] GetVSyncParametersIfAvailable() failed for 2 times!
+1773395024119 main info "Main~getRemoteInitPath:: "
+1773395024151 main info "Main - model-events~user - (user, bootstrapUser) received"
+1773395024151 main info "model-events~user - bootstrapUser received"
+1773395024181 main info "UpdateHandler~app-update-events - Received event",{"name":"checkForElectronVersionUpdated","namespace":"appUpdate"}
+1773395024181 main info "@postman/app-updater: version Updated","12.0.8","12.1.3"
+1773395024181 main info "UpdateHandler~app-update-events - Received event",{"name":"electronVersionUpdated","namespace":"appUpdate","data":{"lastKnownVersion":"12.0.8","currentVersion":"12.1.3"}}
+1773395024183 main info "INTERCEPTOR CONNECTIVITY: Connecting to Interceptor Bridge"
+1773395024205 main info "windowManager: First requester booted successfully."
+1773395024205 main info "windowManager~restoreWindows: Restoring requester windows"
+1773395024206 main info "WebVersionService: Initialized successfully with version: 12.1.3-ui-260312-0232"
+1773395024206 main info "Main~AppEvents - Received booted event for process requester.Version 12.1.3 UI Version: 12.1.3-ui-260312-0232 Desktop Platform Version: 12.1.3"
+1773395024267 main info "Main~getRemoteInitPath:: "
+1773395025166 main info "INTERCEPTOR CONNECTIVITY: Attempting to start websocket server on port 15611"
+1773395025874 main info "Main - model-events~user - (user, updated) received"
+1773395027296 main info "Main - model-events~user - (user, bootstrappedUser) received"
+1773395028068 main info "Main~getPlatformLaunchPerfMetrics"
+1773395028194 main info "Agent.worker: Agent process started"
+1773395028197 main info "Initializing provider:","cloudFiles"
+1773395028198 main info "Agent.worker: Provider initialized","cloudFiles"
+1773395028468 main info "Initializing provider:","runtime"
+1773395029066 main info "RuntimeIPCAgent~started: Success"
+1773395029075 main info "Agent.worker: Provider initialized","runtime"
+1773395029091 main info "Initializing provider:","fs"
+1773395029091 main info "Agent.worker: Provider initialized","fs"
+[13212:0313/094349.155193:ERROR:gl_surface_presentation_helper.cc(260)] GetVSyncParametersIfAvailable() failed for 3 times!
+1773395034714 main info "UpdateHandler~app-update-events - Received event",{"name":"updateElectron","namespace":"appUpdate","data":{"channel":"stable","version":"12.1.3","downloadVersion":"12.1.4","appId":"a2f9d787-26f2-4d68-97e5-4b8493476f57","userAgent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Postman/12.1.3 Electron/34.5.8 Safari/537.36","platform":"linux_64","downloadURL":"https://dl.pstmn.io/download/version/12.1.4/linux_64","updateServerDomain":"https://dl.pstmn.io/","additionalParamsString":"installationId=a2f9d787-26f2-4d68-97e5-4b8493476f57&userId=24228987&syncEnabled=1&teamPlan=sync-free-202603&teamId=4244788","userId":"24228987"}}
+1773395034714 main info "LinuxUpdater~downloadUpdate - UpdateInfo received",{"channel":"stable","version":"12.1.3","downloadVersion":"12.1.4","appId":"a2f9d787-26f2-4d68-97e5-4b8493476f57","userAgent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Postman/12.1.3 Electron/34.5.8 Safari/537.36","platform":"linux_64","downloadURL":"https://dl.pstmn.io/download/version/12.1.4/linux_64","updateServerDomain":"https://dl.pstmn.io/","additionalParamsString":"installationId=a2f9d787-26f2-4d68-97e5-4b8493476f57&userId=24228987&syncEnabled=1&teamPlan=sync-free-202603&teamId=4244788","userId":"24228987"}
+1773395139054 main info "LinuxAutoUpdater~Extraction completed",{"packageName":"Postman","eID":"Postman-1773395034714","downloadURL":"https://dl.pstmn.io/download/version/12.1.4/linux_64","downloadDirectory":"/opt/Postman","downloadInfo":{"status":"DOWNLOAD_COMPLETED","error":null,"downloadDirectory":"/opt/Postman"},"extractInfo":{"status":"EXTRACTION_SUCCESSFUL","error":null,"extractDirectory":"/opt/Postman","standardOutput":"","standardError":""}}
+1773395139054 main info "@postman/app-updater: Update updateDownloaded","","Postman 12.1.4","","https://dl.pstmn.io/download/version/12.1.4/linux_64"
+1773395139055 main info "UpdateHandler~app-update-events - Received event",{"name":"electronAppUpdateDownloaded","namespace":"appUpdate","data":{"releaseName":"Postman 12.1.4","notes":"","date":"","URL":"https://dl.pstmn.io/download/version/12.1.4/linux_64"}}
+[13171:0313/100822.118655:ERROR:atom_cache.cc(229)] Add chromium/from-privileged to kAtomsToCache
